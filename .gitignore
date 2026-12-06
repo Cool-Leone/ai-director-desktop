@@ -1,0 +1,72 @@
+# ---- 依赖 ----
+node_modules/
+
+# ---- 前端构建产物 ----
+dist/
+*.tsbuildinfo
+/vite.config.js
+/vite.config.d.ts
+
+# ---- Rust / Tauri 构建产物 ----
+src-tauri/target/
+src-tauri/target-*/
+src-tauri/gen/schemas/
+
+# ---- 打包 / 本地缓存 ----
+release/
+.cargo-home/
+.test-doubao-profile/
+tmp/
+
+# ---- 体积过大的随程序二进制（需本地准备，不入库） ----
+# ffmpeg.exe ~128MB（超过 GitHub 单文件 100MB 限制）
+src-tauri/binaries/ffmpeg.exe
+# 嵌入式 Python 运行时（约 287MB、3000+ 文件），见 transnetv2/SETUP.md 重建
+src-tauri/binaries/transnetv2/python/
+src-tauri/binaries/faster-whisper/python/
+src-tauri/binaries/faster-whisper/models/*
+!src-tauri/binaries/faster-whisper/models/README.md
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+
+# ---- 日志 ----
+*.log
+
+# ---- 本地环境变量 / 密钥 ----
+.env
+.env.*
+!.env.example
+*.pem
+*.pfx
+*.key
+
+# ---- 根目录临时截图 ----
+/.test-*.png
+/*-preview.png
+
+# ---- 测试 / 浏览器临时目录 ----
+.build-temp/
+.codex-test-temp/
+.tmp-browser/
+.browser-test-temp/
+playwright_*/
+playwright-artifacts-*/
+
+# ---- 编辑器 / 系统 ----
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# CPU embedded Python runtime
+src-tauri/binaries/faster-whisper-cpu/python/*
+!src-tauri/binaries/faster-whisper-cpu/python/README.md
+
+# ---- 开发期临时目录与截图 ----
+.tmp/
+src-tauri/.tmp/
+artifacts/
+src-tauri/binaries/transnetv2/*.onnx
+src-tauri/binaries/transnetv2/python/
