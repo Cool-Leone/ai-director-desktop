@@ -1,0 +1,133 @@
+.edit-layout-frame :is(.edit-media-bin, .edit-properties, .edit-player, .edit-timeline-area) { border: 0; border-radius: 6px; overflow: hidden; }
+:root:not([data-theme="light"]) .edit-layout-frame :is(.edit-media-bin, .edit-properties, .edit-timeline-area, .edit-toolbar, .edit-timeline, .edit-timeline-labels, .edit-timeline-viewport) { background: var(--neutral-5); }
+:root:not([data-theme="light"]) .edit-layout-frame :is(.edit-timeline-header, .edit-ruler, .edit-timeline-label-spacer) { background: var(--neutral-5); }
+:root:not([data-theme="light"]) .edit-layout-frame .edit-timeline-label-spacer button { border-color: #404040; color: var(--text-3); background: var(--neutral-6); }
+:root:not([data-theme="light"]) .edit-layout-frame .edit-timeline-label-spacer button:hover { border-color: #909090; color: var(--text-3); background: var(--neutral-7); }
+:root:not([data-theme="light"]) .edit-layout-frame :is(.edit-bin-heading, .edit-player-heading, .edit-player-controls, .edit-timeline-navigation, .edit-timeline-tabs) { background: var(--neutral-6); }
+:root:not([data-theme="light"]) .edit-layout-frame .edit-properties > header { background: var(--neutral-6); }
+.edit-layout-frame .edit-properties > nav { align-items: center; padding-block: 0; }
+:root:not([data-theme="light"]) .edit-layout-frame .edit-properties > nav { border-color: #333333; background: var(--neutral-5); }
+:root:not([data-theme="light"]) .edit-layout-frame .edit-properties > nav button { color: var(--text-3); }
+:root:not([data-theme="light"]) .edit-layout-frame .edit-properties > nav button.active { color: var(--text-3); background: var(--neutral-7); }
+:root:not([data-theme="light"]) .edit-layout-frame .edit-properties > nav button:disabled { color: var(--text-3); }
+:root[data-theme="light"] .edit-layout-frame .edit-properties > nav { border-color: #dddddd; background: var(--neutral-5); }
+:root[data-theme="light"] .edit-layout-frame .edit-properties > nav button { color: var(--text-2); }
+:root[data-theme="light"] .edit-layout-frame .edit-properties > nav button.active { color: var(--text-2); background: var(--neutral-2); }
+:root[data-theme="light"] .edit-layout-frame .edit-properties > nav button:disabled { color: var(--text-3); }
+:root:not([data-theme="light"]) .edit-layout-frame .edit-player .edit-preview-panel { background: var(--neutral-5); }
+:root .edit-layout-frame :is(.edit-stage-splitter, .edit-property-splitter, .edit-preview-splitter) { background: transparent; }
+.edit-player { grid-template-columns: minmax(0, 1fr); overflow: hidden; container: edit-player / inline-size; }
+.edit-player > * { min-width: 0; }
+.edit-player-heading { gap: 8px; }
+.edit-player-heading-main { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
+.edit-player-heading-main > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.edit-player-heading .edit-layout-toggle { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; gap: 5px; height: 25px; padding: 0 8px; border: 1px solid #444444; border-radius: 5px; color: var(--text-2); background: var(--neutral-6); font-size: var(--text-xs); white-space: nowrap; }
+.edit-player-heading .edit-layout-toggle:hover { border-color: #828282; color: var(--text-1); background: var(--neutral-7); }
+.edit-player-heading .edit-layout-toggle:focus-visible { outline: 2px solid #9a9a9a; outline-offset: 1px; }
+.edit-player-heading-actions { flex-shrink: 0; }
+
+/* Keep the existing panels mounted; only their grid placement changes. */
+.edit-layout-frame.edit-layout-portrait { --edit-stage-header-height: 32px; min-height: 0; min-width: 0; grid-template-rows: minmax(260px, 1fr) 6px minmax(190px, .62fr); }
+.edit-layout-portrait > .edit-stage { display: contents; }
+.edit-layout-portrait .edit-stage > .edit-media-bin { grid-area: 1 / 1 / 2 / 2; }
+.edit-layout-portrait .edit-stage > .edit-property-splitter { grid-area: 1 / 2 / 2 / 3; }
+.edit-layout-portrait .edit-stage > .edit-properties { grid-area: 1 / 3 / 2 / 4; }
+.edit-layout-portrait > .edit-stage-splitter { grid-area: 2 / 1 / 3 / 4; }
+.edit-layout-portrait > .edit-timeline-area { grid-area: 3 / 1 / 4 / 4; min-width: 0; }
+.edit-layout-portrait .edit-stage > .edit-player { grid-area: 1 / 5 / 4 / 6; grid-template-rows: 32px minmax(0, 1fr) 32px; }
+.edit-layout-portrait .edit-player-heading { height: 32px; flex-wrap: nowrap; padding: 0 8px; gap: 8px; }
+.edit-layout-portrait .edit-player-heading-main { flex: 1; gap: 6px; }
+.edit-layout-portrait .edit-player-heading-main > span { flex: 0 1 auto; }
+.edit-layout-portrait .edit-player-heading-actions { gap: 4px; }
+.edit-layout-portrait .edit-player-controls { grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr); gap: 4px; padding: 0 8px; }
+.edit-layout-portrait .edit-player-controls > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.edit-layout-portrait .edit-player-controls > div { min-width: 0; gap: 2px; }
+.edit-player-controls .edit-preview-fit svg { display: none; }
+@container edit-player (max-width: 420px) {
+  .edit-player-heading-actions .edit-player-heading-action { min-width: 26px; width: 26px; padding: 0; }
+  .edit-player-heading-actions .edit-player-heading-action > span { display: none; }
+}
+@container edit-player (max-width: 340px) {
+  .edit-player-controls { font-size: var(--text-xs); }
+  .edit-player-controls .edit-canvas-ratio > span { display: none; }
+  .edit-player-controls > div button { min-width: 20px; padding-inline: 2px; }
+  .edit-player-controls .edit-preview-fit > span { display: none; }
+  .edit-player-controls .edit-preview-fit svg { display: block; }
+}
+.edit-layout-portrait .edit-media-bin .edit-bin-filter { justify-content: flex-start; }
+.edit-layout-portrait .edit-media-bin .edit-bin-heading { gap: 4px; padding-inline: 6px; }
+.edit-layout-portrait .edit-bin-heading > div { overflow: hidden; }
+.edit-layout-portrait .edit-bin-heading span { white-space: nowrap; }
+.edit-layout-portrait .edit-bin-heading .edit-heading-import { flex-shrink: 0; }
+.edit-layout-portrait .edit-bin-actions { flex-wrap: wrap; }
+.edit-layout-portrait .edit-bin-actions label { flex-basis: 100%; }
+.edit-layout-portrait .edit-timeline-area .edit-toolbar { min-width: 0; overflow-x: auto; scrollbar-width: thin; scrollbar-color: #595959 transparent; }
+.edit-layout-portrait .edit-timeline-area .edit-toolbar > div { flex-shrink: 0; }
+
+.edit-preview-splitter[hidden] { display: none; }
+.edit-preview-splitter { grid-area: 1 / 4 / 4 / 5; position: relative; z-index: 3; background: var(--neutral-4); cursor: col-resize; touch-action: none; }
+body.resizing-edit-preview, body.resizing-edit-preview * { cursor: col-resize !important; user-select: none !important; }
+
+:root[data-theme="light"] .edit-player-heading .edit-layout-toggle { color: var(--text-2); border-color: #c9c9c9; background: var(--neutral-4); }
+:root[data-theme="light"] .edit-player-heading .edit-layout-toggle:hover { border-color: #a0a0a0; background: var(--neutral-3); }
+:root[data-theme="light"] .edit-preview-splitter { background: var(--neutral-4); }
+
+/* 工作区通过 tabIndex=-1 承接快捷键焦点，不需要浏览器默认的 focus 轮廓（删除片段后会出现白线）。 */
+.edit-workspace:focus { outline: none; }
+
+/* Neutral colors for the editor's library, player and timeline controls. */
+.edit-workspace.edit-layout-frame { --edit-control-background: var(--neutral-7); --edit-control-hover: #404040; --edit-control-active: #505050; --edit-control-border: #484848; --edit-control-focus: #999999; --edit-control-text: var(--text-2); --edit-control-emphasis: var(--text-1); --edit-control-muted: var(--text-2); --edit-control-disabled: var(--text-3); }
+:root[data-theme="light"] .edit-workspace.edit-layout-frame { --edit-control-background: var(--neutral-4); --edit-control-hover: #e2e2e2; --edit-control-active: #d5d5d5; --edit-control-border: #cccccc; --edit-control-focus: #888888; --edit-control-text: var(--text-2); --edit-control-emphasis: var(--text-1); --edit-control-muted: var(--text-2); --edit-control-disabled: var(--text-3); }
+:root .edit-workspace.edit-layout-frame :is(.edit-media-bin .edit-bin-filter button, .edit-bin-actions label, .edit-bin-zoom, .edit-player-heading .edit-layout-toggle, .edit-player-heading-action, .edit-timeline-area .edit-toolbar button.edit-subtitle-trigger, .edit-timeline-area .edit-toolbar button.edit-cover-trigger, .edit-timeline-frame-rate, .edit-timeline-tab) { border-color: var(--edit-control-border); color: var(--edit-control-text); background: var(--edit-control-background); }
+:root .edit-workspace.edit-layout-frame :is(.edit-media-bin .edit-bin-filter button, .edit-player-heading .edit-layout-toggle, .edit-player-heading-action, .edit-timeline-area .edit-toolbar button.edit-subtitle-trigger, .edit-timeline-area .edit-toolbar button.edit-cover-trigger, .edit-timeline-frame-rate):hover:not(:disabled) { border-color: var(--edit-control-focus); color: var(--edit-control-emphasis); background: var(--edit-control-hover); }
+:root .edit-workspace.edit-layout-frame :is(.edit-media-bin .edit-bin-filter button.active, .edit-timeline-tab.active) { border-color: var(--edit-control-focus); color: var(--edit-control-emphasis); background: var(--edit-control-active); }
+:root .edit-workspace.edit-layout-frame :is(.edit-media-bin .edit-bin-filter button, .edit-player-heading .edit-layout-toggle, .edit-player-heading-action, .edit-timeline-area .edit-toolbar button.edit-subtitle-trigger, .edit-timeline-area .edit-toolbar button.edit-cover-trigger, .edit-timeline-frame-rate, .edit-timeline-tab button, .edit-bin-zoom button, .edit-bin-zoom input):focus-visible { outline: 2px solid var(--edit-control-focus); outline-offset: 1px; }
+:root .edit-workspace.edit-layout-frame :is(.edit-player-heading-action, .edit-timeline-area .edit-toolbar button.edit-subtitle-trigger, .edit-timeline-area .edit-toolbar button.edit-cover-trigger, .edit-bin-zoom button):disabled { color: var(--edit-control-disabled); }
+:root .edit-workspace.edit-layout-frame :is(.edit-bin-actions input, .edit-bin-zoom button, .edit-bin-zoom output, .edit-timeline-tab button) { color: var(--edit-control-text); background: transparent; }
+:root .edit-workspace.edit-layout-frame .edit-bin-actions input { border: 0; outline: 0; }
+:root .edit-workspace.edit-layout-frame .edit-bin-actions input::placeholder { color: var(--edit-control-muted); }
+:root .edit-workspace.edit-layout-frame .edit-bin-actions label:focus-within { border-color: var(--edit-control-focus); outline: 1px solid var(--edit-control-focus); }
+:root .edit-workspace.edit-layout-frame .edit-bin-result-count { color: var(--edit-control-muted); }
+:root .edit-workspace.edit-layout-frame .edit-bin-zoom input { accent-color: var(--edit-control-muted); }
+:root .edit-workspace.edit-layout-frame :is(.edit-timeline-tab button, .edit-bin-zoom button):hover:not(:disabled) { color: var(--edit-control-emphasis); background: var(--edit-control-hover); }
+.edit-workspace .edit-property-field > select {
+  min-width: 0;
+  max-width: 140px;
+  height: 26px;
+  border: 1px solid #484848;
+  border-radius: 3px;
+  padding: 0 6px;
+  color: var(--text-2);
+  background: var(--neutral-2);
+  font-size: var(--text-xs);
+}
+:root[data-theme="light"] .edit-workspace .edit-property-field > select {
+  color: var(--text-2);
+  border-color: #cccccc;
+  background: var(--neutral-8);
+}
+
+/* Neutral numeric fields and keyframe controls in the property panel. */
+.edit-workspace.edit-layout-frame { --edit-number-background: var(--neutral-2); --edit-keyframe-background: var(--neutral-5); }
+:root[data-theme="light"] .edit-workspace.edit-layout-frame { --edit-number-background: var(--neutral-8); --edit-keyframe-background: var(--neutral-6); }
+:root .edit-workspace.edit-layout-frame .edit-properties .edit-scale-value { border-color: var(--edit-control-border); color: var(--edit-control-text); background: var(--edit-number-background); }
+:root .edit-workspace.edit-layout-frame .edit-properties .edit-scale-value input { color: inherit; background: transparent; }
+:root .edit-workspace.edit-layout-frame .edit-properties .edit-scale-value > span { color: var(--edit-control-muted); }
+:root .edit-workspace.edit-layout-frame .edit-properties .edit-property-keyframes { border-color: var(--edit-control-border); color: var(--edit-control-text); background: var(--edit-keyframe-background); }
+:root .edit-workspace.edit-layout-frame .edit-properties :is(.edit-scale-steppers, .edit-scale-steppers button + button, .edit-property-keyframes button + button) { border-color: var(--edit-control-border); }
+:root .edit-workspace.edit-layout-frame .edit-properties .edit-scale-steppers button { color: var(--edit-control-muted); background: var(--edit-keyframe-background); }
+:root .edit-workspace.edit-layout-frame .edit-properties .edit-property-keyframes button { color: var(--edit-control-text); background: transparent; }
+:root .edit-workspace.edit-layout-frame .edit-properties :is(.edit-scale-steppers button, .edit-property-keyframes button):hover:not(:disabled) { color: var(--edit-control-emphasis); background: var(--edit-control-hover); }
+:root .edit-workspace.edit-layout-frame .edit-properties :is(.edit-scale-steppers button:active:not(:disabled), .edit-property-keyframes button.active) { color: var(--edit-control-emphasis); background: var(--edit-control-active); }
+:root .edit-workspace.edit-layout-frame .edit-properties :is(.edit-scale-steppers button, .edit-property-keyframes button):disabled { color: var(--edit-control-disabled); }
+:root .edit-workspace.edit-layout-frame .edit-properties .edit-property-keyframes button.active:disabled { background: transparent; }
+:root .edit-workspace.edit-layout-frame .edit-properties :is(.edit-scale-steppers button:focus-visible, .edit-property-keyframes button:focus-visible, .edit-scale-value:focus-within) { outline-color: var(--edit-control-focus); }
+
+/* Neutral backgrounds for chapter navigation and thumbnail letterboxing. */
+:root:not([data-theme="light"]) .edit-layout-frame .edit-chapter-sidebar .edit-chapter-search input { background: var(--neutral-2); }
+:root:not([data-theme="light"]) .edit-layout-frame .edit-chapter-sidebar .edit-chapter-search > button:hover { background: var(--neutral-6); }
+:root:not([data-theme="light"]) .edit-layout-frame .edit-chapter-list button:hover { background: var(--neutral-6); }
+:root:not([data-theme="light"]) .edit-layout-frame .edit-chapter-list button[aria-current="true"] { background: var(--neutral-7); }
+:root:not([data-theme="light"]) .edit-layout-frame .edit-chapter-splitter { background: var(--neutral-5); }
+:root:not([data-theme="light"]) .edit-layout-frame .edit-chapter-splitter:focus-visible { background: #707070; }
+:root:not([data-theme="light"]) .edit-layout-frame .edit-media-bin :is(.edit-bin-thumb, .edit-bin-thumb img, .edit-bin-thumb video, .edit-bin-video-placeholder) { background: var(--neutral-2); }

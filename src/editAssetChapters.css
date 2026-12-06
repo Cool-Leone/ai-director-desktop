@@ -1,0 +1,86 @@
+.edit-bin-body { display: flex; min-height: 0; min-width: 0; flex: 1; overflow: hidden; }
+.edit-bin-content { display: flex; flex-direction: column; flex: 1; min-width: 0; min-height: 0; }
+.edit-chapter-sidebar { display: flex; flex-direction: column; flex-shrink: 0; min-height: 0; color: var(--text-2); background: var(--neutral-6); }
+.edit-chapter-sidebar header { box-sizing: border-box; height: 39px; min-height: 39px; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 0 10px; flex-shrink: 0; }
+.edit-chapter-sidebar header > strong { flex-shrink: 0; }
+.edit-chapter-sidebar strong { color: var(--text-1); font-size: var(--text-s); }
+.edit-chapter-sidebar header .edit-chapter-search input { height: 27px; }
+.edit-chapter-sidebar.collapsed strong { display: none; }
+.edit-chapter-list { overflow-y: auto; min-height: 0; flex: 1; padding: 0 6px 8px; scrollbar-width: thin; }
+.edit-chapter-list:not(.edit-asset-tree) button { width: 100%; min-height: 34px; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 8px; border-radius: 5px; color: var(--text-2); background: transparent; text-align: left; font-size: var(--text-xs); }
+.edit-chapter-list:not(.edit-asset-tree) button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.edit-chapter-list:not(.edit-asset-tree) button small { color: var(--text-3); font-size: var(--text-xs); flex-shrink: 0; }
+.edit-chapter-list:not(.edit-asset-tree) button:hover { background: var(--neutral-5); }
+.edit-chapter-list:not(.edit-asset-tree) button[aria-current="true"] { color: var(--text-1); background: var(--neutral-7); }
+.edit-chapter-splitter { flex: 0 0 5px; background: var(--neutral-5); cursor: col-resize; touch-action: none; }
+.edit-chapter-splitter:focus-visible { background: #868686; }
+:root[data-theme="light"] .edit-chapter-splitter:focus-visible { background: #7b7b7b; }
+.edit-asset-assignment { padding: 12px 0; border-bottom: 1px solid #333333; }
+.edit-asset-assignment button { min-height: 28px; padding: 5px 9px; color: var(--text-2); border: 1px solid #444444; border-radius: 5px; background: var(--neutral-6); font-size: var(--text-xs); }
+.edit-asset-assignment p { line-height: var(--leading-body); }
+.edit-chapter-dialog-backdrop { position: fixed; inset: 0; z-index: 1250; display: grid; place-items: center; padding: 20px; background: #00000099; }
+.edit-chapter-dialog { width: min(460px, 100%); max-height: calc(100dvh - 40px); display: flex; flex-direction: column; gap: 12px; padding: 22px; border: 1px solid #444444; border-radius: 10px; color: var(--text-1); background: var(--neutral-4); overflow-y: auto; }
+.edit-chapter-dialog h2 { margin: 0; font-size: var(--text-l); }
+.edit-chapter-dialog p { margin: 0; font-size: var(--text-s); color: var(--text-2); overflow-wrap: anywhere; }
+.edit-chapter-dialog label { display: flex; align-items: center; gap: 7px; padding: 6px 0; font-size: var(--text-s); }
+.edit-chapter-dialog input { accent-color: #868686; }
+.edit-chapter-assignments { min-height: 80px; max-height: 320px; overflow-y: auto; }
+.edit-chapter-dialog footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.edit-chapter-dialog footer button { padding: 8px 12px; border-radius: 5px; background: var(--neutral-7); }
+.edit-chapter-dialog footer button.primary-button { background: #808080; }
+.edit-chapter-dialog footer button:first-child { margin-right: auto; }
+:root[data-theme="light"] .edit-chapter-sidebar { color: var(--text-2); background: var(--neutral-6); }
+:root[data-theme="light"] .edit-chapter-sidebar strong { color: var(--text-2); }
+:root[data-theme="light"] .edit-chapter-list button { color: var(--text-2); }
+:root[data-theme="light"] .edit-chapter-list button:hover { background: var(--neutral-4); }
+:root[data-theme="light"] .edit-chapter-list button[aria-current="true"] { color: var(--text-2); background: var(--neutral-3); }
+:root[data-theme="light"] .edit-chapter-splitter { background: var(--neutral-2); }
+:root[data-theme="light"] .edit-chapter-dialog { color: var(--text-2); background: var(--neutral-8); border-color: #d5d5d5; }
+:root[data-theme="light"] .edit-chapter-dialog footer button, :root[data-theme="light"] .edit-asset-assignment button { color: var(--text-2); background: var(--neutral-4); }
+:root[data-theme="light"] .edit-chapter-dialog footer button.primary-button { color: var(--text-3); background: #808080; }
+
+.edit-bin-content .edit-bin-result-count { flex-wrap: wrap; }
+.edit-asset-context-popover > button.outline-action { width: 100%; margin-top: 8px; padding: 6px 8px; font-size: var(--text-xs); }
+
+/* 素材目录树：分组标题 -> 二级分类/章节 -> 三级子分类。 */
+.edit-asset-tree { display: flex; flex-direction: column; gap: 2px; padding: 0 4px 8px; }
+.edit-asset-tree-group + .edit-asset-tree-group { margin-top: 6px; padding-top: 6px; border-top: 1px solid #303030; }
+.edit-asset-tree-group-head { display: flex; align-items: center; gap: 0; min-height: 26px; padding-left: 0; }
+.edit-asset-tree-group-title, .edit-asset-tree-label {
+  min-width: 0; flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 5px;
+  min-height: 24px; padding: 3px 5px; border-radius: 5px; color: var(--text-2); background: transparent;
+  text-align: left; font-size: var(--text-xs);
+}
+.edit-asset-tree-group-title > span, .edit-asset-tree-label > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.edit-asset-tree-group-title { color: var(--text-1); font-size: var(--text-s); letter-spacing: .02em; }
+.edit-asset-tree-group-title small, .edit-asset-tree-label small { flex-shrink: 0; color: var(--text-3); font-size: var(--text-xs); font-variant-numeric: tabular-nums; }
+.edit-asset-tree-group-title:hover, .edit-asset-tree-label:hover { color: var(--text-1); background: var(--neutral-5); }
+.edit-asset-tree-group-title[aria-current="true"], .edit-asset-tree-label[aria-current="true"] { color: var(--text-1); background: var(--neutral-7); }
+.edit-asset-tree-row { display: flex; align-items: center; gap: 1px; min-height: 24px; }
+.edit-asset-tree-twisty {
+  width: 12px; height: 20px; flex: 0 0 12px; display: grid; place-items: center; padding: 0;
+  border: 0; border-radius: 3px; color: var(--text-3); background: transparent; font-size: 9px; line-height: 1;
+}
+button.edit-asset-tree-twisty:hover { color: var(--text-1); background: var(--neutral-5); }
+.edit-asset-tree-group-title { padding-left: 3px; }
+.edit-asset-tree-row[data-depth="3"] .edit-asset-tree-label { color: var(--text-2); }
+.edit-asset-tree-divider { height: 1px; margin: 5px 6px; background: #383838; }
+.edit-chapter-sidebar.collapsed .edit-asset-tree { display: none; }
+.edit-workspace .edit-bin-heading .edit-chapter-collapse-button { width: 27px; height: 27px; display: grid; place-items: center; flex: 0 0 27px; padding: 0; border: 1px solid var(--edit-control-border, #484848); border-radius: 50%; color: var(--edit-control-text, var(--text-2)); background: var(--edit-control-background, var(--neutral-7)); font-size: 16px; line-height: 1; }
+.edit-workspace .edit-bin-heading .edit-chapter-collapse-button:hover { color: var(--edit-control-emphasis, var(--text-1)); background: var(--edit-control-hover, #404040); }
+.edit-workspace .edit-bin-heading .edit-chapter-collapse-button:focus-visible { outline: 2px solid var(--edit-control-focus, #999999); outline-offset: 1px; }
+/* 搜索框与类型图标同一行：搜索占满剩余宽度，图标组不收缩。 */
+.edit-workspace .edit-media-bin .edit-bin-actions { display: flex; align-items: center; gap: 6px; padding: 8px 10px 4px; }
+.edit-workspace .edit-media-bin .edit-bin-actions label { width: auto; flex: 1 1 auto; min-width: 0; }
+.edit-workspace .edit-media-bin .edit-bin-kind-filter { box-sizing: border-box; height: 27px; flex: 0 0 auto; display: flex; align-items: center; justify-content: flex-start; gap: 0; margin: 0; padding: 1px; border: 1px solid var(--edit-control-border, #484848); border-radius: 5px; background: var(--edit-control-background, var(--neutral-7)); }
+.edit-workspace .edit-media-bin .edit-bin-kind-filter button { box-sizing: border-box; width: auto; min-width: 0; height: 23px; display: grid; place-items: center; padding: 0 3px; border: 0; border-radius: 3px; color: var(--edit-control-text, var(--text-2)); background: transparent; white-space: nowrap; }
+.edit-workspace .edit-media-bin .edit-bin-kind-filter button:hover { color: var(--edit-control-emphasis, var(--text-1)); background: var(--edit-control-hover, #404040); }
+.edit-workspace .edit-media-bin .edit-bin-kind-filter button.active { color: var(--edit-control-emphasis, var(--text-1)); background: var(--edit-control-active, #505050); }
+.edit-workspace .edit-media-bin .edit-bin-kind-filter button:focus-visible { outline: 2px solid var(--edit-control-focus, #999999); outline-offset: 1px; }
+:root[data-theme="light"] .edit-workspace .edit-media-bin .edit-bin-kind-filter { border-color: #cccccc; background: var(--neutral-4); }
+:root[data-theme="light"] .edit-workspace .edit-media-bin .edit-bin-kind-filter button:hover { background: var(--neutral-3); }
+:root[data-theme="light"] .edit-workspace .edit-media-bin .edit-bin-kind-filter button.active { background: var(--neutral-2); }
+:root[data-theme="light"] .edit-asset-tree-group + .edit-asset-tree-group { border-top-color: #dcdcdc; }
+:root[data-theme="light"] .edit-asset-tree-divider { background: #e0e0e0; }
+:root[data-theme="light"] .edit-asset-tree-group-title:hover, :root[data-theme="light"] .edit-asset-tree-label:hover { background: var(--neutral-4); }
+:root[data-theme="light"] .edit-asset-tree-group-title[aria-current="true"], :root[data-theme="light"] .edit-asset-tree-label[aria-current="true"] { background: var(--neutral-3); }

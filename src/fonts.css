@@ -1,0 +1,38 @@
+/* ------------------------------------------------------------------
+ * AI Director Sans — 由思源黑体 Source Han Sans SC 子集化而来
+ *
+ * 字符集：GB2312 全集（7445 字）+ 本项目实际使用的全部字符，共 7598 个。
+ * 已逐字比对验证：步进宽度与字形轮廓和全量字体完全一致。
+ * 仅保留 kern 特性（拉丁文调距）；locl / ccmp / vert 等特性对横排中文界面
+ * 无作用，去掉后体积从 5.6 MB/字重 降至 1.07 MB/字重。
+ *
+ * 授权：SIL Open Font License 1.1
+ * 原始版权：Copyright 2014-2025 Adobe (http://www.adobe.com/)，
+ *           保留字体名 'Source'。
+ * 因 'Source' 为 OFL 保留字体名，本子集按协议要求改名为 "AI Director Sans"，
+ * 并在 name 表中保留了衍生说明与 OFL 声明。
+ * 协议全文：https://scripts.sil.org/OFL
+ * ------------------------------------------------------------------ */
+@font-face {
+  font-family: "AI Director Sans";
+  src: url("./assets/fonts/subset/AIDirectorSans-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AI Director Sans";
+  src: url("./assets/fonts/subset/AIDirectorSans-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AI Director Sans";
+  src: url("./assets/fonts/subset/AIDirectorSans-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
