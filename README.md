@@ -3,6 +3,21 @@
 AI Director 是一个面向 Windows 的桌面创作工作台，把「小说 / 剧本 → 视觉资产 → 分镜 → 图片 / 视频 → 时间线剪辑」串成一条工作流。前端使用 React 18 + TypeScript + Vite，桌面壳使用 Tauri 2，后端使用 Rust；部分离线推理能力通过本地 Python / ONNX 运行时提供。
 
 本项目以**干净源码**形式发布：不包含任何 API Key、账号凭据、真实项目数据、运行日志、构建产物、浏览器缓存或大体积二进制文件。你需要在自己机器上填入自己的服务地址与密钥。
+> **前言**：这是个人持续迭代的项目，源码已按可开源状态整理，但仍可能残留少量小 bug 或未覆盖的边界情况。遇到问题时，欢迎结合 Codex、WorkBuddy 等 AI 编程工具自行定位与修正；也欢迎提 Issue 或 PR 一起完善。
+
+## 界面预览
+
+| 主题与创意工作流 | AI 生成与资产提取 |
+| --- | --- |
+| ![主题工作流](docs/screenshots/01-theme-workspace.png) | ![AI 生成](docs/screenshots/02-ai-generation.png) |
+
+| 分镜与视觉资产 | 素材库 |
+| --- | --- |
+| ![分镜资产](docs/screenshots/03-storyboard-assets.png) | ![素材库](docs/screenshots/04-asset-library.png) |
+
+![剪辑时间线](docs/screenshots/05-timeline-editing.png)
+
+> 截图已去除真实项目名，界面内容仅用于演示。
 
 ---
 
