@@ -1,0 +1,35 @@
+[package]
+name = "ai-director"
+version = "1.0.0"
+description = "AI Director desktop app"
+authors = ["AI Director"]
+edition = "2021"
+
+[lib]
+name = "ai_director_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[features]
+# Tauri CLI enables this feature for production builds so embedded frontend assets
+# are loaded through the application protocol rather than the development server.
+custom-protocol = ["tauri/custom-protocol"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["protocol-asset"] }
+tauri-plugin-dialog = "2"
+chrono = { version = "0.4", features = ["serde"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "blocking", "multipart"] }
+tokio = { version = "1", features = ["time", "sync", "macros"] }
+base64 = "0.22"
+hmac = "0.12"
+sha1 = "0.10"
+zip = "2"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp"] }
+quick-xml = "0.42"
+tungstenite = { version = "0.28", default-features = false, features = ["handshake", "rustls-tls-webpki-roots"] }

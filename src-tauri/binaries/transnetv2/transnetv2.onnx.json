@@ -1,0 +1,89 @@
+{
+  "dependencies": {
+    "numpy": "1.26.4",
+    "onnx": "1.16.2",
+    "onnxruntime": "1.19.2",
+    "python": "3.11.14",
+    "tensorflow": "2.16.2",
+    "torch": "2.2.2"
+  },
+  "export": {
+    "opset": 16,
+    "path": "pytorch"
+  },
+  "fixture": {
+    "files": [
+      "fixture/input_uint8.npy",
+      "fixture/single_frame_predictions_logits.npy",
+      "fixture/single_frame_predictions_probabilities.npy"
+    ],
+    "seed": 20260529
+  },
+  "generated_at": "2026-06-01T06:55:25.304104+00:00",
+  "interface": {
+    "input": {
+      "dtype": "uint8",
+      "layout": "NTHWC channels-last video batch [1,100,27,48,3]",
+      "name": "frames",
+      "normalization": "raw RGB 0-255; cast/divide preprocessing is baked into graph",
+      "shape": [
+        1,
+        100,
+        27,
+        48,
+        3
+      ]
+    },
+    "outputs": [
+      {
+        "dtype": "float32",
+        "name": "single_frame_predictions",
+        "primary": true,
+        "semantics": "per-frame logits; consumer applies sigmoid",
+        "shape": [
+          1,
+          100,
+          1
+        ]
+      },
+      {
+        "dtype": "float32",
+        "name": "all_frame_predictions",
+        "primary": false,
+        "semantics": "per-frame logits; consumer applies sigmoid",
+        "shape": [
+          1,
+          100,
+          1
+        ]
+      }
+    ]
+  },
+  "parity": {
+    "all_logit_max_abs_diff": 2.384185791015625e-06,
+    "all_probability_max_abs_diff": 9.685754776000977e-08,
+    "single_logit_max_abs_diff": 2.86102294921875e-06,
+    "single_probability_max_abs_diff": 1.2665987014770508e-07,
+    "threshold_0_5_mask_equal": true
+  },
+  "source": {
+    "commit": "85cef72af9a916bdfd7cc94a670c9cdfbf12d1ed",
+    "license": "MIT",
+    "repo": "https://github.com/soCzech/TransNetV2.git"
+  },
+  "v": 1,
+  "weights": {
+    "inference/transnetv2-weights/saved_model.pb": {
+      "sha256": "8ac2a52c5719690d512805b6eaf5ce12097c1d8860b3d9de245dcbbc3100f554",
+      "size_bytes": 5933260
+    },
+    "inference/transnetv2-weights/variables/variables.data-00000-of-00001": {
+      "sha256": "b8c9dc3eb807583e6215cabee9ca61737b3eb1bceff68418b43bf71459669367",
+      "size_bytes": 30516656
+    },
+    "inference/transnetv2-weights/variables/variables.index": {
+      "sha256": "8b99e28b4ad11372d9a1ad9703298c2e370df14859da4245fdbe818e92dd403f",
+      "size_bytes": 5526
+    }
+  }
+}

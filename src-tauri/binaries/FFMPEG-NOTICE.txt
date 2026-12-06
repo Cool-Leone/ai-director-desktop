@@ -1,0 +1,5 @@
+FFmpeg 6.1 static Windows build from https://www.gyan.dev/ffmpeg/builds/
+FFmpeg project: https://ffmpeg.org/
+This build was configured with --enable-gpl --enable-version3 and libx264.
+FFmpeg and its included libraries are distributed under their respective licenses.
+Source code and licensing information: https://ffmpeg.org/legal.html
