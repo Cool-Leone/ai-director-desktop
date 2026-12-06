@@ -1,0 +1,65 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { learningFixture, importReference } from './learningClips.browser.fixture.mjs';
+
+test('source preview plays grouped bounds, seeks, replays, stops other rows and preserves generation controls', {timeout:90000}, async () => {
+  const {browser,page,errors}=await learningFixture();
+  try {
+    await importReference(page);
+    await page.getByRole('button',{name:'返回项目',exact:true}).click();
+    await page.evaluate(() => {
+      const library=fixtureContent.mediaLibrary;
+      const draftShots=[{index:1,start:0,end:.6},{index:2,start:.6,end:1.4},{index:3,start:1.4,end:3}];
+      const video={...library.learningReferenceVideo,duration:3,draftShots,generationGrouping:{mode:'duration',sourceSignature:JSON.stringify(draftShots.map(r=>[`${r.index}:${r.start}:${r.end}`,r.start,r.end])),ranges:[{start:0,end:1.4},{start:1.4,end:3}],prompts:{'group:24:0-33':'第一组','group:24:33-72':'第二组'}}};
+      library.learningReferenceVideo=video;library.learningReferenceVideos=[video];library.learningActiveVideoPath=video.path;
+      fixtureContent.outline=[{id:`learning-video:${video.path}`,title:video.name,visualPrompt:'已提取分镜'}];
+      library.storyboards={[`learning-video:${video.path}`]:{sourcePrompt:'已提取分镜',shots:[{id:'learning-shot:group:24:0-33',shotNumber:'01',prompt:'第一组'},{id:'supplement',parentShotId:'learning-shot:group:24:0-33',shotNumber:'01a',prompt:''},{id:'learning-shot:group:24:33-72',shotNumber:'02',prompt:'第二组'},{id:'learning-shot:outdated',shotNumber:'03',prompt:'旧分镜'}]}};
+    });
+    await page.locator('.project-card').first().dblclick();
+    await page.getByRole('navigation',{name:'项目工作流'}).getByRole('button',{name:'AI生成',exact:true}).click();
+    await page.getByRole('navigation',{name:'AI 生成阶段'}).getByRole('button',{name:'AI生成',exact:true}).click();
+    const tabs=page.getByRole('group',{name:'预演内容'});
+    assert.equal(await page.locator('.storyboard-source-clip').count(),0);
+    await tabs.getByRole('button',{name:'原片段',exact:true}).click();
+    const first=page.getByRole('region',{name:'分镜 01 原片段',exact:true});
+    const second=page.getByRole('region',{name:'分镜 02 原片段',exact:true});
+    assert.equal(await first.locator('.storyboard-source-range').innerText(),'00:00:00–00:01:09 · 00:01:09');
+    assert.equal(await second.locator('.storyboard-source-range').innerText(),'00:01:09–00:03:00 · 00:01:15');
+    assert.equal(await first.locator('.storyboard-source-progress span').innerText(),'00:00:00 / 00:01:09');
+    assert.equal(await page.locator('.storyboard-source-clip').count(),3);
+    assert.equal(await page.getByText('未关联原片段',{exact:true}).count(),1);
+    assert.equal(await first.locator('video').getAttribute('src'),null);
+    assert.equal(await first.locator('video').evaluate(v=>v.paused&&!v.muted),true);
+    await page.waitForFunction(()=>document.querySelector('.storyboard-source-clip video')?.poster);
+    await first.getByRole('button',{name:'播放分镜 01 原片段',exact:true}).click();
+    await page.waitForFunction(()=>{const v=document.querySelector('.storyboard-source-clip video');return v && !v.paused && !v.muted && v.currentTime<1.4;});
+    await first.getByRole('button',{name:'暂停分镜 01 原片段',exact:true}).click();
+    await first.getByRole('slider').fill('1.2');
+    assert.ok(Math.abs(await first.locator('video').evaluate(v=>v.currentTime)-1.2)<.01);
+    await first.getByRole('button',{name:'播放分镜 01 原片段',exact:true}).click();
+    await page.waitForFunction(()=>{const v=document.querySelector('.storyboard-source-clip video');return v.paused && v.currentTime>1.35 && v.currentTime<1.4;});
+    await first.getByRole('button',{name:'重播分镜 01 原片段',exact:true}).click();
+    await page.waitForFunction(()=>{const v=document.querySelector('.storyboard-source-clip video');return !v.paused && v.currentTime<.8;});
+    await first.getByRole('button',{name:'静音分镜 01 原片段声音',exact:true}).click();
+    assert.equal(await first.locator('video').evaluate(v=>v.muted),true);
+    await first.getByRole('button',{name:'开启分镜 01 原片段声音',exact:true}).click();
+    assert.equal(await first.locator('video').evaluate(v=>v.muted),false);
+    await second.getByRole('button',{name:'播放分镜 02 原片段',exact:true}).click();
+    await page.waitForFunction(()=>{const vs=document.querySelectorAll('.storyboard-source-clip video');return vs[0].paused && !vs[2].paused && vs[2].currentTime>=1.4;});
+    assert.equal(await first.locator('video').getAttribute('src'),null);
+    await second.getByRole('button',{name:'暂停分镜 02 原片段',exact:true}).click();
+    await second.getByRole('button',{name:'放大分镜 02 原片段',exact:true}).click();
+    await page.waitForFunction(()=>Boolean(document.fullscreenElement));
+    await second.getByRole('button',{name:'退出放大分镜 02 原片段',exact:true}).waitFor();
+    await page.keyboard.press('Escape');
+    await page.waitForFunction(()=>!document.fullscreenElement);
+    await second.getByRole('button',{name:'放大分镜 02 原片段',exact:true}).waitFor();
+    await page.screenshot({path:'tmp/storyboard-source-preview.png',fullPage:true});
+    assert.equal(await page.getByRole('button',{name:'生成人物站位视频',exact:true}).count(),4);
+    await tabs.getByRole('button',{name:'预演',exact:true}).click();
+    assert.equal(await page.locator('.storyboard-source-clip').count(),0);
+    await tabs.getByRole('button',{name:'原片段',exact:true}).click();
+    assert.equal(await second.locator('video').getAttribute('src'),null);
+    assert.deepEqual(errors,[]);
+  } finally { await browser.close(); }
+});
