@@ -1,0 +1,44 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "AI导演",
+  "version": "1.0.0",
+  "identifier": "com.aidirector.app",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run speech:verify && npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "AI导演",
+        "width": 1280,
+        "height": 800,
+        "minWidth": 920,
+        "minHeight": 640,
+        "decorations": false,
+        "dragDropEnabled": false,
+        "transparent": false
+      }
+    ],
+    "security": {
+      "csp": null,
+      "assetProtocol": { "enable": true, "scope": ["$APPDATA/**"] }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["msi"],
+    "shortDescription": "AI 导演与视频创作工作台 · 1.0.0",
+    "windows": {
+      "wix": {
+        "language": "zh-CN",
+        "upgradeCode": "864B909A-ED47-4005-A78B-82F5E0A5C8C3"
+      }
+    },
+    "resources": ["binaries/ffmpeg.exe", "binaries/FFMPEG-NOTICE.txt", "binaries/transnetv2/", "resources/faster_whisper_transcribe.py", "resources/speech-model-manifest.json", "binaries/faster-whisper/models/", "binaries/faster-whisper-cpu/python/"],
+    "icon": ["icons/icon.ico", "icons/icon.png"]
+  }
+}
