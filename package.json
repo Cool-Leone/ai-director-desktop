@@ -1,0 +1,43 @@
+{
+  "name": "ai-director",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "check:css": "node scripts/check-css-health.mjs --strict",
+    "build": "node scripts/check-css-health.mjs --strict && tsc -b && vite build",
+    "test:css": "node --test tests/cssHealth.test.mjs",
+    "tauri": "tauri",
+    "tauri:dev": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/dev-desktop.ps1",
+    "tauri:build": "tauri build",
+    "speech:prepare": "py -3 scripts/prepare-speech-models.py",
+    "speech:prepare:all": "py -3 scripts/prepare-speech-models.py --models all",
+    "speech:verify": "py -3 scripts/prepare-speech-models.py --verify-only",
+    "tauri:build:offline": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-offline.ps1"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.8.0",
+    "@tauri-apps/plugin-dialog": "^2.2.0",
+    "@xyflow/react": "^13.0.2",
+    "fabric": "^6.7.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-markdown": "^10.1.0",
+    "remark-breaks": "^4.0.0",
+    "remark-gfm": "^4.0.1",
+    "remark-parse": "^11.0.0",
+    "three": "^0.186.1",
+    "unified": "^11.0.5"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.8.0",
+    "@types/mdast": "^4.0.4",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@types/three": "^0.186.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "typescript": "^5.5.4",
+    "vite": "^5.3.4"
+  }
+}

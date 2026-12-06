@@ -1,0 +1,10 @@
+{
+  "format": "ai-director-custom-prompts-files",
+  "version": 1,
+  "prompts": [
+    {
+      "id": "e6321c59-d38f-4a33-99bd-bb8b06856fc8",
+      "file": "美术风格/国创电影3d风格.txt"
+    }
+  ]
+}
